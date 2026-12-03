@@ -24,3 +24,5 @@ data/cuad/
 # IDE
 .vscode/
 .idea/
+
+data/sample_documents/
