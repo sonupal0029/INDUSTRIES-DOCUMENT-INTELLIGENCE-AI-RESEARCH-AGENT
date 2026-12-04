@@ -8,21 +8,14 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
 
 from tests.helpers import make_docx, make_scanned_pdf, make_text_pdf, make_xlsx  # noqa: E402
+from tests.sample_builders import CONTRACT_2025, CONTRACT_2026, make_invoice_pdf  # noqa: E402
 
 out = ROOT / "data" / "sample_documents"
 out.mkdir(parents=True, exist_ok=True)
 
-(out / "vendor_agreement_2025.pdf").write_bytes(make_text_pdf([
-    "VENDOR AGREEMENT\nThis Agreement is made between ABC Technologies and Northwind Ltd.\n"
-    "Effective Date: 1 January 2025.",
-    "Payment Terms\nInvoices are payable within 45 days of receipt.\n"
-    "Termination\nEither party may terminate with 60 days written notice.",
-]))
-(out / "vendor_agreement_2026.docx").write_bytes(make_docx(
-    ["This Agreement is made between ABC Technologies and Northwind Ltd. Effective Date: 1 January 2026.",
-     "Invoices are payable within 30 days of receipt.",
-     "Either party may terminate with 90 days written notice."],
-    table=[["Service", "Monthly fee"], ["Support", "INR 50,000"]], heading="Vendor Agreement 2026"))
+(out / "vendor_agreement_2025.pdf").write_bytes(make_text_pdf(CONTRACT_2025))
+(out / "vendor_agreement_2026.docx").write_bytes(make_docx(CONTRACT_2026, heading="Vendor Agreement 2026"))
+(out / "invoice_INV-1001.pdf").write_bytes(make_invoice_pdf())   # needs reportlab (in requirements.txt)
 (out / "expenses.xlsx").write_bytes(make_xlsx({
     "Q1": [["item", "cost"], ["Laptops", "250000"], ["Licenses", "40000"]],
     "Q2": [["item", "cost"], ["Training", "30000"]]}))

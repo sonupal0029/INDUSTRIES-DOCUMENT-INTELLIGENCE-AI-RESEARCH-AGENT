@@ -13,3 +13,9 @@ openpyxl>=3.1,<4         # Excel files (used by pandas.read_excel)
 pytesseract>=0.3.10,<0.4 # Python wrapper; the Tesseract program is installed separately
 pillow>=10.3             # image handling for OCR
 reportlab>=4,<6          # tests only: draws a ruled table to test PDF table extraction
+
+# Phase 4: NLP
+scikit-learn>=1.4,<2      # TF-IDF, logistic regression classifier, document similarity
+# optional, only for neural NER (app/extraction/hf_ner.py); large download, not needed yet:
+# transformers>=4.40
+# torch
