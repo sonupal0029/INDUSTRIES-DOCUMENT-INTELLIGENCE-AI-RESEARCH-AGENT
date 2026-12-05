@@ -1,3 +1,4 @@
+
 """Domain errors. Each one carries a message that is safe to show to a user."""
 
 
@@ -23,6 +24,10 @@ class DuplicateDocument(AppError):
 
 class ProcessingError(AppError):
     """The file was accepted but its content could not be extracted."""
+
+
+class EmbeddingUnavailable(AppError):
+    """The requested embedding model/package is not installed or could not be loaded."""
 
 
 class OCRUnavailable(AppError):

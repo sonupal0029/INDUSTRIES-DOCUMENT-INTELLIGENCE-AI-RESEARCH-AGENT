@@ -1,4 +1,5 @@
-"""Data structures shared by the ingestion code."""
+
+"""Data structures shared by the ingestion and chunking code."""
 from __future__ import annotations
 
 import uuid
@@ -34,6 +35,31 @@ class ExtractedDocument(BaseModel):
     @property
     def full_text(self) -> str:
         return "\n\n".join(p.text for p in self.pages)
+
+
+class Chunk(BaseModel):
+    """A passage from one page, with exact source offsets."""
+
+    chunk_id: str
+    document_id: str
+    workspace_id: str
+    document_name: str
+    chunk_index: int
+    page_number: int
+    char_start: int
+    char_end: int
+    text: str
+    section: str | None = None
+    doc_type: str | None = None
+    token_count: int = 0
+    strategy: str = ""
+    config_fingerprint: str = ""
+
+    @property
+    def embedding_text(self) -> str:
+        """Passage plus document and section context for embedding."""
+        header = self.document_name + (f" > {self.section}" if self.section else "")
+        return f"{header}\n{self.text}"
 
 
 class DocumentStatus(str, Enum):

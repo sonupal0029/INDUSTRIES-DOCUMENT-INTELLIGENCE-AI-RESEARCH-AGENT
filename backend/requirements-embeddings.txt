@@ -1,0 +1,4 @@
+# Optional: neural (semantic) embeddings. Large download (PyTorch + model files, roughly 1-2 GB with torch).
+# Install only when you want to run scripts/compare_embeddings.py with real models or set
+# EMBEDDING_PROVIDER=sentence-transformers.
+sentence-transformers>=3.0,<6
