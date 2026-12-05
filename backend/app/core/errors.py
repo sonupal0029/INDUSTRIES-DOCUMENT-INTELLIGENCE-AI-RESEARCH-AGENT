@@ -32,3 +32,6 @@ class EmbeddingUnavailable(AppError):
 
 class OCRUnavailable(AppError):
     """Tesseract is not installed or not configured."""
+
+class VectorStoreError(AppError):
+    """The vector database is unreachable, misconfigured, or rejected a request."""

@@ -19,3 +19,6 @@ scikit-learn>=1.4,<2      # TF-IDF, logistic regression classifier, document sim
 # optional, only for neural NER (app/extraction/hf_ner.py); large download, not needed yet:
 # transformers>=4.40
 # torch
+
+# Phase 6: vector database
+qdrant-client>=1.10,<2   # Qdrant Python client

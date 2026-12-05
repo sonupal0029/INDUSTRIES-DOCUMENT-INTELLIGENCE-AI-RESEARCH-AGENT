@@ -66,6 +66,7 @@ class DocumentStatus(str, Enum):
     UPLOADED = "uploaded"
     PROCESSING = "processing"
     EXTRACTED = "extracted"
+    INDEXED = "indexed"
     FAILED = "failed"
 
 
@@ -81,3 +82,6 @@ class DocumentRecord(BaseModel):
     page_count: int | None = None
     metadata: dict = Field(default_factory=dict)
     error: str | None = None
+    index_fingerprint: str | None = None
+    chunk_count: int | None = None
+    doc_type: str | None = None

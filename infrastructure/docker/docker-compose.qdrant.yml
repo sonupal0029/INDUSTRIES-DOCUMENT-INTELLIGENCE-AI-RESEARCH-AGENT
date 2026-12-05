@@ -1,0 +1,15 @@
+# Phase 6: just Qdrant, so you can learn and test the vector database on its own.
+# The full stack (backend, frontend, PostgreSQL, Redis, Qdrant) comes in Phase 15.
+services:
+  qdrant:
+    image: qdrant/qdrant:latest      # tip: after it works, pin the exact version you got (see docs)
+    container_name: docint-qdrant
+    ports:
+      - "6333:6333"                  # REST API + web dashboard
+      - "6334:6334"                  # gRPC
+    volumes:
+      - qdrant_data:/qdrant/storage  # data survives container restarts
+    restart: unless-stopped
+
+volumes:
+  qdrant_data:
