@@ -27,6 +27,7 @@ def env():
     def add(ws, name, data):
         rec = ingest.ingest(ws, name, data)
         indexer.index(rec, reg.get_extraction(ws, rec.document_id))
+        reg.update(rec)
         return rec
 
     return type("Env", (), dict(reg=reg, store=store, emb=emb, indexer=indexer, search=search, add=add))

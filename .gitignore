@@ -28,3 +28,38 @@ data/cuad/
 data/sample_documents/
 
 data/cuad_phase4_test/
+
+# Additional local environments and generated files
+.venv*/
+**/.venv*/
+__pycache__/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.mypy_cache/
+.ruff_cache/
+
+# Temporary inspection and backup files
+_phase14_partB_inspect/
+backups/
+*.bak
+*.backup
+*.before_*
+*.before-*
+*.phase*-backup*
+*.phase*-before-*
+
+# Generated evaluation artifacts and local datasets
+backend/data/
+data/eval/
+phase*.zip
+
+# Local deployment secrets
+infrastructure/.env
+
+# Additional backup files
+*.review-backup
+*.backup_*
+*.before_*
+*.before-*

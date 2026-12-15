@@ -20,7 +20,7 @@ class _FitzBackend:
     name = "pymupdf"
 
     def __init__(self, data: bytes):
-        import fitz  # PyMuPDF
+        import pymupdf as fitz
 
         self.doc = fitz.open(stream=data, filetype="pdf")
         if self.doc.needs_pass:

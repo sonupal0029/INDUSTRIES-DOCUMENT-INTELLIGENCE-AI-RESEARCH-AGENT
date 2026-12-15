@@ -4,7 +4,7 @@ from __future__ import annotations
 import io
 
 try:
-    import fitz  # PyMuPDF
+    import pymupdf as fitz
 except ImportError:
     fitz = None
 

@@ -14,14 +14,17 @@ from app.document_processing.models import DocumentRecord, DocumentStatus, Extra
 from app.embeddings.providers import Embedder
 from app.embeddings.service import IndexingConfig, embed_chunks, needs_reindex, prepare_points
 from app.extraction.analysis import get_classifier
+from app.rag.bm25 import BM25Index
 from app.vectorstore.base import VectorStore
 
 log = logging.getLogger(__name__)
 
 
 class IndexingService:
-    def __init__(self, store: VectorStore, embedder: Embedder, chunking: ChunkingConfig):
+    def __init__(self, store: VectorStore, embedder: Embedder, chunking: ChunkingConfig,
+                 keyword_index: BM25Index | None = None):
         self.store, self.embedder, self.chunking = store, embedder, chunking
+        self.keyword_index = keyword_index          # BM25 index kept in step with the vector store
         self.config = IndexingConfig(chunking, embedder.name, embedder.dim)
         self.store.ensure_collection(embedder.dim)
 
@@ -35,6 +38,9 @@ class IndexingService:
             points = prepare_points(chunks, embed_chunks(chunks, self.embedder))
             self.store.delete_document(record.workspace_id, record.document_id)   # replace, never duplicate
             self.store.upsert(points)
+            if self.keyword_index is not None:
+                self.keyword_index.remove_document(record.workspace_id, record.document_id)
+                self.keyword_index.add(chunks)
         except AppError as exc:
             record.status, record.error = DocumentStatus.FAILED, f"Indexing failed: {exc.message}"
             log.warning("Indexing failed for %s: %s", record.filename, exc.message)
@@ -50,4 +56,6 @@ class IndexingService:
 
     def remove(self, record: DocumentRecord) -> None:
         self.store.delete_document(record.workspace_id, record.document_id)
+        if self.keyword_index is not None:
+            self.keyword_index.remove_document(record.workspace_id, record.document_id)
         record.chunk_count, record.index_fingerprint = None, None

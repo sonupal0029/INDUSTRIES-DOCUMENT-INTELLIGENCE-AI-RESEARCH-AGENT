@@ -33,5 +33,30 @@ class EmbeddingUnavailable(AppError):
 class OCRUnavailable(AppError):
     """Tesseract is not installed or not configured."""
 
+
 class VectorStoreError(AppError):
     """The vector database is unreachable, misconfigured, or rejected a request."""
+
+
+class ProviderError(AppError):
+    """The LLM provider is misconfigured or returned an error."""
+
+
+# Phase 8: HTTP API errors
+class AuthenticationError(AppError):
+    """The API key is missing or invalid."""
+
+
+class NotFoundError(AppError):
+    """The requested resource does not exist in this workspace."""
+
+
+class RateLimitExceeded(AppError):
+    """The client has exceeded the allowed request rate."""
+
+    def __init__(self, message: str, retry_after_s: int):
+        super().__init__(message)
+        self.retry_after_s = max(1, int(retry_after_s))
+
+class DependencyMissing(AppError):
+    """An optional dependency required for a feature is not installed."""

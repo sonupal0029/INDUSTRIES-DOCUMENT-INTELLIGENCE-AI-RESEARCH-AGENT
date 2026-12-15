@@ -1,0 +1,6 @@
+# Keep Linux-bound files on LF even when Windows Git would convert them (a CRLF breaks scripts inside containers)
+*.sh text eol=lf
+*.py text eol=lf
+Dockerfile text eol=lf
+*.conf text eol=lf
+*.yml text eol=lf

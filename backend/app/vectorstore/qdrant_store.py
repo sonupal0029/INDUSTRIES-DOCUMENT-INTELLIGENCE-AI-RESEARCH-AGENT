@@ -31,6 +31,7 @@ class QdrantVectorStore(VectorStore):
             raise VectorStoreError(f"Could not create a Qdrant client for {url}: {exc}") from exc
 
     # ------------------------------------------------------------ setup
+
     def ensure_collection(self, dim: int) -> None:
         from qdrant_client.models import Distance, PayloadSchemaType, VectorParams
 
@@ -40,15 +41,33 @@ class QdrantVectorStore(VectorStore):
                 if size != dim:
                     raise VectorStoreError(
                         f"Collection '{self.collection}' has dimension {size} but the embedder produces {dim}. "
-                        "Use a different QDRANT_COLLECTION or delete the old one, then re-index.")
+                        "Use a different QDRANT_COLLECTION or delete the old one, then re-index."
+                    )
                 return
-            self.client.create_collection(self.collection,
-                                          vectors_config=VectorParams(size=dim, distance=Distance.COSINE))
-            for field in ("workspace_id", "document_id", "doc_type"):
-                self.client.create_payload_index(self.collection, field_name=field,
-                                                 field_schema=PayloadSchemaType.KEYWORD)
-            self.client.create_payload_index(self.collection, field_name="page_number",
-                                             field_schema=PayloadSchemaType.INTEGER)
+
+            self.client.create_collection(
+                self.collection,
+                vectors_config=VectorParams(size=dim, distance=Distance.COSINE),
+            )
+
+            # Local in-memory Qdrant does not use payload indexes.
+            # Keep indexes enabled for server-backed Qdrant.
+            is_local = type(self.client._client).__name__ == "QdrantLocal"
+
+            if not is_local:
+                for field in ("workspace_id", "document_id", "doc_type"):
+                    self.client.create_payload_index(
+                        self.collection,
+                        field_name=field,
+                        field_schema=PayloadSchemaType.KEYWORD,
+                    )
+
+                self.client.create_payload_index(
+                    self.collection,
+                    field_name="page_number",
+                    field_schema=PayloadSchemaType.INTEGER,
+                )
+
         except VectorStoreError:
             raise
         except Exception as exc:
