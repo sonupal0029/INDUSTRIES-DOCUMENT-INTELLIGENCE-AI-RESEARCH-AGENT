@@ -5,7 +5,7 @@
 #   docker build --build-arg INSTALL_EMBEDDINGS=1 -t edi-backend ./backend       # neural embeddings (adds ~1-2 GB)
 
 # ---- stage 1: build the virtual environment (compilers and pip caches stay behind) ----
-FROM python:3.13-slim AS builder
+FROM python:3.15-slim AS builder
 ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 RUN python -m venv /opt/venv
 ENV PATH=/opt/venv/bin:$PATH
@@ -16,7 +16,7 @@ RUN pip install -r requirements.txt \
  && if [ "$INSTALL_EMBEDDINGS" = "1" ]; then pip install -r requirements-embeddings.txt; fi
 
 # ---- stage 2: the runtime image ----
-FROM python:3.13-slim
+FROM python:3.15-slim
 ARG INSTALL_TESSERACT=0
 RUN if [ "$INSTALL_TESSERACT" = "1" ]; then \
       apt-get update && apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng && rm -rf /var/lib/apt/lists/*; \
