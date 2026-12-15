@@ -1,0 +1,21 @@
+{
+  "metrics": {
+    "evidence_sufficient_when_present": 0.3958333333333333,
+    "false_answer_rate": 0.0,
+    "mrr": 0.6879188712522046,
+    "recall@1": 0.5694444444444444,
+    "recall@10": 0.9791666666666666,
+    "recall@3": 0.75,
+    "recall@5": 0.8333333333333334
+  },
+  "n_no_answer": 96,
+  "n_with_answer": 144,
+  "setup": {
+    "chunking": "structure/900/120",
+    "contracts": 20,
+    "embedder": "local-hashing/1024",
+    "min_coverage": 0.5,
+    "min_dense": null,
+    "seed": 7
+  }
+}
