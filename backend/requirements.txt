@@ -1,4 +1,4 @@
-﻿# Core (Phase 2)
+# Core (Phase 2)
 pydantic>=2.8,<3
 python-dotenv>=1.0,<2
 numpy>=1.26,<3
@@ -24,7 +24,7 @@ scikit-learn>=1.4,<2      # TF-IDF, logistic regression classifier, document sim
 qdrant-client>=1.10,<2   # Qdrant Python client
 
 # Phase 7: LLM provider HTTP requests and streaming
-httpx>=0.27,<1
+httpx>=0.29.0,<1
 
 # Phase 8: HTTP API
 fastapi>=0.115,<1
