@@ -18,7 +18,7 @@ Document intelligence for contracts and invoices: ask questions and get answers 
 
 ## Demo script (5 minutes)
 1. Start the stack (`docker compose --env-file infrastructure/.env -f infrastructure/docker-compose.yml up --build -d`), open the dashboard, connect with the key.
-2. Upload `data/sample_documents/vendor_agreement_2025.pdf` and `vendor_agreement_2026.docx`.
+2. Use the local demo files `data/sample_documents/vendor_agreement_2025.pdf` and `vendor_agreement_2026.docx`, if available. These sample documents are intentionally excluded from GitHub. If they are unavailable, use your own non-sensitive test documents.
 3. **Ask:** "How many days does the vendor have to pay an invoice?" → show the streamed answer, click a citation, show the page.
 4. **Ask something absent:** "What is the meaning of life on Mars?" → show the refusal and no sources.
 5. **Compare** the two agreements → show changed terms with priority.

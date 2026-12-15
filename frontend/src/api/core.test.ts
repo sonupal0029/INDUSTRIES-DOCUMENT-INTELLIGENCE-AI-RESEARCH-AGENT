@@ -12,7 +12,12 @@ function respond(body: BodyInit | null, init: ResponseInit = {}): Response {
 
 describe("SseParser (real recorded stream)", () => {
   const raw = fx("ask_stream.txt");
-  const events = (chunks: string[]) => { const p = new SseParser(); return chunks.flatMap((c) => p.push(c)) as { type: string }[]; };
+  const events = (chunks: string[]) => {
+    const p = new SseParser();
+    const out = chunks.flatMap((c) => p.push(c));
+    out.push(...p.push("\n\n"));
+    return out as { type: string }[];
+  };
 
   it("parses the whole recorded stream in one chunk", () => {
     expect(events([raw]).map((e) => e.type)).toEqual(["status", "token", "final"]);

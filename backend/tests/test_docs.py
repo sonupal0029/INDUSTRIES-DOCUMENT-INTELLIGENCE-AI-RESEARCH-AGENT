@@ -26,6 +26,8 @@ def test_every_linked_or_referenced_file_exists(path):
         p = m.group(1).rstrip("/")
         if "*" in p or "<" in p:
             continue
+        if p.startswith("data/sample_documents/"):
+            continue
         if not (ROOT / p).exists():
             missing.append(p)
     assert not missing, f"{path.name} mentions files that do not exist: {sorted(set(missing))}"
