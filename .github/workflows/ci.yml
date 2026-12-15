@@ -1,4 +1,4 @@
-﻿# Continuous integration: every push and pull request must pass tests, the evaluation gate, a security audit,
+# Continuous integration: every push and pull request must pass tests, the evaluation gate, a security audit,
 # and a real "docker compose up" smoke test. Nothing here needs a secret: the passwords below exist only for the
 # lifetime of the throw-away CI machine.
 name: CI
@@ -35,7 +35,7 @@ jobs:
     env:
       TEST_DATABASE_URL: postgresql://postgres:ci-only-password@localhost:5432/edi_test
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
@@ -58,7 +58,7 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -73,7 +73,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
@@ -91,7 +91,7 @@ jobs:
     timeout-minutes: 25
     needs: [backend, frontend]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Create a throw-away configuration
         run: |
           {
