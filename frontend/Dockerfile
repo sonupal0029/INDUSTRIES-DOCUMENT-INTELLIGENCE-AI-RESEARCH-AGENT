@@ -4,7 +4,7 @@
 # The API address is baked in at build time. Empty (the default) = "same origin": nginx forwards /api to the backend,
 # so the browser only ever talks to one address and CORS does not come into play.
 
-FROM node:22-alpine AS build
+FROM node:26-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
